@@ -6,3 +6,15 @@ Preferred time: ${d.get('time')}
 Area: ${d.get('area')}
 Notes: ${d.get('notes')||'None'}
 Please confirm availability and pricing.`;location.href='https://wa.me/27762477720?text='+encodeURIComponent(msg);});}const dialog=document.querySelector('#lightbox');if(dialog){document.querySelectorAll('[data-image]').forEach(b=>b.addEventListener('click',()=>{const img=dialog.querySelector('img');img.src=b.dataset.image;img.alt=b.querySelector('img').alt;dialog.showModal();}));dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});}
+const backToTop = document.createElement('a');
+backToTop.href = '#top';
+backToTop.className = 'back-to-top';
+backToTop.setAttribute('aria-label', 'Return to top');
+backToTop.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l7-7 7 7M12 4v16"/></svg>';
+document.body.append(backToTop);
+
+function updateBackToTop() {
+  backToTop.hidden = window.scrollY < 200;
+}
+updateBackToTop();
+window.addEventListener('scroll', updateBackToTop, { passive: true });
